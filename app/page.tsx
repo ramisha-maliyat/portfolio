@@ -1,102 +1,136 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { MoonIcon, SunIcon } from "lucide-react";
+import { Link as ScrollLink } from "react-scroll";
+
+export default function Portfolio() {
+  const [darkMode, setDarkMode] = useState(false);
+
+  const skills = ["C", "C++", "Python", "Java", "C#", "SQL", "ASP.NET", "HTML", "CSS", "JavaScript", "TailwindCSS", "Git", "Arduino", "ConvNeXt", "ViT", "Grad-CAM", "SHAP"];
+  const projects = [
+    "Cloudways (Airline Ticketing System)",
+    "Orchid Fashion House",
+    "Cross Cinema",
+    "IoT-based Healthcare System",
+    "Virtual Museum",
+    "Hotel Management System",
+    "Introvert Bot",
+    "Valley of Deterrent (Game)"
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className={darkMode ? "dark bg-gray-900 text-white" : "bg-white text-gray-900"}>
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 w-full flex justify-between items-center px-6 py-4 bg-opacity-80 backdrop-blur-lg shadow z-50">
+        <h1 className="font-bold text-xl">Shaikh Ramisha Maliyat</h1>
+        <div className="flex gap-6 items-center">
+          {["Home", "About", "Academics", "Experience", "Projects", "Skills", "Languages", "Contact"].map((item) => (
+            <ScrollLink key={item} to={item.toLowerCase()} smooth={true} offset={-70} duration={500} className="hover:text-blue-500 cursor-pointer">
+              {item}
+            </ScrollLink>
+          ))}
+          <button onClick={() => setDarkMode(!darkMode)}>
+            {darkMode ? <SunIcon /> : <MoonIcon />}
+          </button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="h-screen flex flex-col justify-center items-center text-center px-6">
+        <motion.h1 initial={{ opacity: 0, y: -50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }} className="text-4xl md:text-6xl font-bold">
+          Hi, I’m Shaikh Ramisha Maliyat 👩‍💻
+        </motion.h1>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 1 }} className="mt-4 text-lg md:text-2xl text-gray-600 dark:text-gray-300">
+          Engineering Student | Aspiring Software Engineer | Tech Enthusiast
+        </motion.p>
+        <div className="mt-6 flex gap-4">
+          <a href="/CV.pdf" download className="px-6 py-2 bg-blue-500 text-white rounded-lg shadow hover:bg-blue-600">
+            Download CV
+          </a>
+          <ScrollLink to="contact" smooth={true} offset={-70} duration={500} className="px-6 py-2 border border-blue-500 text-blue-500 rounded-lg hover:bg-blue-500 hover:text-white cursor-pointer">
+            Contact Me
+          </ScrollLink>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="min-h-screen flex flex-col justify-center items-center px-6 py-20">
+        <h2 className="text-3xl font-bold mb-6">About Me</h2>
+        <p className="max-w-2xl text-center">
+          I am a final year CSE student at AUST with hands-on experience in software development, IoT systems, and database management. My thesis focuses on Autism Detection and Emotion Recognition for children with autism. I am passionate about coding, problem-solving, and leveraging technology to create meaningful impact.
+        </p>
+      </section>
+
+      {/* Academics */}
+      <section id="academics" className="min-h-screen flex flex-col justify-center items-center px-6 py-20 bg-gray-100 dark:bg-gray-800">
+        <h2 className="text-3xl font-bold mb-6">Academics</h2>
+        <div className="max-w-xl text-center">
+          <p><b>BSc in Computer Science and Engineering</b>, Ahsanullah University of Science and Technology (2021 – 2025)</p>
+          <p className="mt-2">Thesis: Autism Detection and Emotion Recognition of Autistic Children</p>
+          <p className="mt-2">Higher Secondary Certificate (HSC): Viqarunnisa Noon School and College, Dhaka (2020) – GPA: 5.00</p>
+          <p>Secondary School Certificate (SSC): Viqarunnisa Noon School and College, Dhaka (2018) – GPA: 5.00</p>
+        </div>
+      </section>
+
+      {/* Experience */}
+      <section id="experience" className="min-h-screen flex flex-col justify-center items-center px-6 py-20">
+        <h2 className="text-3xl font-bold mb-6">Experience</h2>
+        <ul className="list-disc max-w-xl">
+          <li>MIS & IT Intern at Transcom Electronics (May – Aug 2025): Supported software testing, web updates, and data reporting; modified SQL queries and contributed to business performance reports; assisted with invoicing tasks.</li>
+          <li>Team projects across IoT, AI, and Web development including Cloudways, Orchid Fashion House, Cross Cinema, IoT Healthcare, Virtual Museum, Hotel Management System, Introvert Bot, and Valley of Deterrent.</li>
+        </ul>
+      </section>
+
+      {/* Projects */}
+      <section id="projects" className="min-h-screen px-6 py-20 bg-gray-100 dark:bg-gray-800">
+        <h2 className="text-3xl font-bold text-center mb-10">Projects</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project) => (
+            <motion.div key={project} whileHover={{ scale: 1.05 }} className="p-6 bg-white dark:bg-gray-700 rounded-xl shadow hover:shadow-lg cursor-pointer">
+              <h3 className="font-semibold mb-2">{project}</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-300">Click to learn more.</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Skills */}
+      <section id="skills" className="min-h-screen flex flex-col justify-center items-center px-6 py-20">
+        <h2 className="text-3xl font-bold mb-6">Skills</h2>
+        <div className="flex flex-wrap gap-3 max-w-xl justify-center">
+          {skills.map((skill) => (
+            <span key={skill} className="px-4 py-2 bg-blue-100 dark:bg-blue-900 rounded-full text-sm">
+              {skill}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* Languages */}
+      <section id="languages" className="min-h-screen flex flex-col justify-center items-center px-6 py-20 bg-gray-100 dark:bg-gray-800">
+        <h2 className="text-3xl font-bold mb-6">Languages</h2>
+        <ul className="text-center">
+          <li>Bangla (Native)</li>
+          <li>English (Proficient)</li>
+        </ul>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="min-h-screen flex flex-col justify-center items-center px-6 py-20">
+        <h2 className="text-3xl font-bold mb-6">Contact Me</h2>
+        <form className="flex flex-col gap-4 w-full max-w-md">
+          <input type="text" placeholder="Name" className="p-3 rounded-lg border" />
+          <input type="email" placeholder="Email" className="p-3 rounded-lg border" />
+          <textarea placeholder="Message" rows={4} className="p-3 rounded-lg border"></textarea>
+          <button className="px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">Send Message</button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-6 bg-gray-200 dark:bg-gray-900 dark:text-gray-400">
+        © 2025 Shaikh Ramisha Maliyat. Built with ❤️ using Next.js & Tailwind.
       </footer>
     </div>
   );
